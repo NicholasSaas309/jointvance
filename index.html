@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JointVance — Joint Comfort, Mobility &amp; Flexibility</title>
@@ -339,6 +340,8 @@
   .reveal[data-rev="left"]{transform:translateX(-44px);}
   .reveal[data-rev="up"]{transform:translateY(40px);}
   .reveal.in{opacity:1;transform:none;}
+  /* if JS is off, never keep content hidden */
+  html.no-js .reveal,html.no-js .plan.featured.reveal{opacity:1!important;transform:none!important;}
   /* keep featured plan's lift after it reveals */
   .plan.featured.reveal{transform:translateX(44px);}
   .plan.featured.reveal[data-rev="left"]{transform:translateX(-44px);}
@@ -798,21 +801,37 @@
 
   // ---------- Scroll reveal (slide in from the side) ----------
   (function(){
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const all = document.querySelectorAll('.reveal');
-    if(prefersReduced || !('IntersectionObserver' in window)){
-      all.forEach(el=>el.classList.add('in'));
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const all = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if(prefersReduced){
+      all.forEach(function(el){ el.classList.add('in'); });
       return;
     }
-    const observer = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting){
-          e.target.classList.add('in');
-          observer.unobserve(e.target);
+    function reveal(){
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      // make sure the last items reveal even when the page can't scroll any further
+      const atBottom = (window.innerHeight + window.scrollY) >= (document.body.scrollHeight - 4);
+      for(let i=all.length-1;i>=0;i--){
+        const el = all[i];
+        const r = el.getBoundingClientRect();
+        // reveal once the element's top has scrolled into the lower 90% of the viewport
+        if(atBottom || (r.top < vh * 0.9 && r.bottom > 0)){
+          el.classList.add('in');
+          all.splice(i,1); // stop tracking it
         }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-    all.forEach(el=>observer.observe(el));
+      }
+    }
+    let ticking = false;
+    function onScroll(){
+      if(ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function(){ reveal(); ticking = false; });
+    }
+    window.addEventListener('scroll', onScroll, { passive:true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('load', reveal);
+    // initial pass for anything already in view
+    reveal();
   })();
 </script>
 
