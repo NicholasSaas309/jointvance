@@ -330,8 +330,26 @@
   .footer-links{display:flex;justify-content:center;gap:20px;margin-bottom:14px;flex-wrap:wrap;}
   .footer-links a{color:#9fb397;font-size:12px;font-weight:600;}
 
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal{
+    opacity:0;transform:translateX(44px);
+    transition:opacity .7s ease, transform .7s cubic-bezier(.2,.75,.2,1);
+    will-change:opacity,transform;
+  }
+  .reveal[data-rev="left"]{transform:translateX(-44px);}
+  .reveal[data-rev="up"]{transform:translateY(40px);}
+  .reveal.in{opacity:1;transform:none;}
+  /* keep featured plan's lift after it reveals */
+  .plan.featured.reveal{transform:translateX(44px);}
+  .plan.featured.reveal[data-rev="left"]{transform:translateX(-44px);}
+  .plan.featured.reveal.in{transform:translateY(-14px);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal,.plan.featured.reveal{opacity:1!important;transform:none!important;transition:none!important;}
+  }
+
   /* ---------- RESPONSIVE ---------- */
   @media (max-width:980px){
+    .plan.featured.reveal.in{transform:none;}
     .nav-links{display:none;}
     .hero-grid{grid-template-columns:1fr;}
     .bottle-stage{order:-1;height:300px;}
@@ -369,10 +387,10 @@
 <!-- ================= HERO ================= -->
 <section class="hero" id="benefits">
   <div class="hero-grid">
-    <div class="bottle-stage">
+    <div class="bottle-stage reveal" data-rev="left">
       <img src="assets/img/kit-6.png" alt="JointVance — 6 bottles">
     </div>
-    <div class="hero-copy">
+    <div class="hero-copy reveal" data-rev="right">
       <div class="eyebrow">Daily Joint &amp; Mobility Support</div>
       <h1>Move With Comfort.<em>Stay Flexible.</em></h1>
       <p class="lede">JointVance combines turmeric and boswellia with a black pepper extract in one convenient daily capsule — made to support joint comfort and everyday mobility as you stay active.</p>
@@ -398,7 +416,7 @@
 
 <!-- ============= SOCIAL-STYLE COMMENTS ============= -->
 <section class="social-strip" id="social-proof">
-  <div class="wrap head">
+  <div class="wrap head reveal" data-rev="up">
     <div class="eyebrow dark" style="justify-content:center;">Loved by Real Customers</div>
     <h2 class="section-title">What People Are Saying</h2>
     <div class="rating-summary">
@@ -419,18 +437,18 @@
 
 <!-- ================= FIVE WAYS ================= -->
 <section class="five-ways">
-  <div class="wrap center">
+  <div class="wrap center reveal" data-rev="up">
     <div class="eyebrow dark" style="justify-content:center;">Daily Support, Made Simple</div>
     <h2 class="section-title">Five Ways JointVance Fits Your Day</h2>
     <p class="section-sub">A straightforward formula designed to complement an active routine and consistent joint-wellness habits.</p>
   </div>
   <div class="wrap">
     <div class="ways-grid">
-      <div class="way-card"><div class="way-num">01</div><div class="way-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><h3>Joint Comfort</h3><p>Turmeric and boswellia help support joint comfort and ease of movement each day.</p></div>
-      <div class="way-card"><div class="way-num">02</div><div class="way-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><h3>Flexibility</h3><p>Formulated to support comfortable movement, flexibility and joint balance.</p></div>
-      <div class="way-card"><div class="way-num">03</div><div class="way-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><h3>Daily Vitality</h3><p>Black pepper extract supports nutrient absorption so you can stay consistent.</p></div>
-      <div class="way-card"><div class="way-num">04</div><div class="way-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><h3>Simple Routine</h3><p>Just one convenient capsule each day with a glass of water.</p></div>
-      <div class="way-card"><div class="way-num">05</div><div class="way-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><h3>Stay Active</h3><p>A straightforward addition to an active lifestyle as you move through your day.</p></div>
+      <div class="way-card reveal" data-rev="left"><div class="way-num">01</div><div class="way-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><h3>Joint Comfort</h3><p>Turmeric and boswellia help support joint comfort and ease of movement each day.</p></div>
+      <div class="way-card reveal" data-rev="up"><div class="way-num">02</div><div class="way-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><h3>Flexibility</h3><p>Formulated to support comfortable movement, flexibility and joint balance.</p></div>
+      <div class="way-card reveal" data-rev="up"><div class="way-num">03</div><div class="way-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><h3>Daily Vitality</h3><p>Black pepper extract supports nutrient absorption so you can stay consistent.</p></div>
+      <div class="way-card reveal" data-rev="up"><div class="way-num">04</div><div class="way-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><h3>Simple Routine</h3><p>Just one convenient capsule each day with a glass of water.</p></div>
+      <div class="way-card reveal" data-rev="right"><div class="way-num">05</div><div class="way-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><h3>Stay Active</h3><p>A straightforward addition to an active lifestyle as you move through your day.</p></div>
     </div>
   </div>
 </section>
@@ -438,7 +456,7 @@
 <!-- ================= FORMULA ================= -->
 <section class="formula" id="formula">
   <div class="formula-grid">
-    <div>
+    <div class="reveal" data-rev="left">
       <div class="eyebrow">What's Inside</div>
       <h2>A Focused,<br>Transparent<br>Formula</h2>
       <p>Every capsule brings together time-trusted botanicals in a clean, easy daily format built to support your joints.</p>
@@ -449,7 +467,7 @@
       </div>
       <a href="#pricing" class="formula-link">VIEW SUPPLY OPTIONS ↗</a>
     </div>
-    <div class="formula-visual">
+    <div class="formula-visual reveal" data-rev="right">
       <div class="bottle-stage" style="height:390px;">
         <img src="assets/img/kit-2.png" alt="JointVance — 2 bottles">
       </div>
@@ -459,7 +477,7 @@
 
 <!-- ============= VIDEO TESTIMONIALS ============= -->
 <section class="video-section" id="video-testimonials">
-  <div class="wrap center">
+  <div class="wrap center reveal" data-rev="up">
     <div class="eyebrow dark" style="justify-content:center;">Real Voices, Real Results</div>
     <h2 class="section-title">Watch What Our Customers Say</h2>
     <p class="section-sub">Real testimonials from real customers.</p>
@@ -471,23 +489,23 @@
 <!-- ================= CERT BADGES ================= -->
 <section class="certs">
   <div class="certs-row">
-    <img class="cert-badge" src="assets/img/badge-gmp.png" alt="Good Manufacturing Practice">
-    <img class="cert-badge" src="assets/img/badge-nat.png" alt="All Natural">
-    <img class="cert-badge" src="assets/img/badge-foreign.png" alt="Foreign and Domestic Ingredients">
-    <img class="cert-badge" src="assets/img/badge-gmo.png" alt="Non-GMO">
+    <img class="cert-badge reveal" data-rev="up" src="assets/img/badge-gmp.png" alt="Good Manufacturing Practice">
+    <img class="cert-badge reveal" data-rev="up" src="assets/img/badge-nat.png" alt="All Natural">
+    <img class="cert-badge reveal" data-rev="up" src="assets/img/badge-foreign.png" alt="Foreign and Domestic Ingredients">
+    <img class="cert-badge reveal" data-rev="up" src="assets/img/badge-gmo.png" alt="Non-GMO">
   </div>
 </section>
 
 <!-- ================= PRICING ================= -->
 <section class="pricing" id="pricing">
-  <div class="wrap center">
+  <div class="wrap center reveal" data-rev="up">
     <div class="eyebrow dark" style="justify-content:center;">Today's Offers</div>
     <h2 class="section-title">Choose Your JointVance Supply</h2>
     <p class="section-sub">Every order is protected by our 60-day money-back guarantee.</p>
   </div>
   <div class="wrap">
     <div class="plans">
-      <div class="plan">
+      <div class="plan reveal" data-rev="left">
         <div class="plan-tag">BASIC</div>
         <div class="plan-body">
           <h3>2 Bottles</h3>
@@ -504,7 +522,7 @@
         </div>
       </div>
 
-      <div class="plan featured">
+      <div class="plan featured reveal" data-rev="up">
         <div class="plan-tag">BEST VALUE</div>
         <div class="plan-body">
           <h3>6 Bottles</h3>
@@ -521,7 +539,7 @@
         </div>
       </div>
 
-      <div class="plan">
+      <div class="plan reveal" data-rev="right">
         <div class="plan-tag">MOST POPULAR</div>
         <div class="plan-body">
           <h3>3 Bottles</h3>
@@ -544,8 +562,8 @@
 <!-- ================= GUARANTEE ================= -->
 <section class="guarantee">
   <div class="guarantee-inner">
-    <img class="seal" src="assets/img/guarantee-badge.webp" alt="100% Satisfaction Money Back Guarantee">
-    <div>
+    <img class="seal reveal" data-rev="left" src="assets/img/guarantee-badge.webp" alt="100% Satisfaction Money Back Guarantee">
+    <div class="reveal" data-rev="right">
       <div class="eyebrow">Your Purchase Is Protected</div>
       <h2>Try JointVance for 60 Days</h2>
       <p>Your order is protected by a 60-day money-back guarantee from the date of purchase — a truly risk-free purchase. If you are not completely satisfied, contact the support team within the guarantee period and you'll receive a full refund, as advertised.</p>
@@ -555,12 +573,12 @@
 
 <!-- ============= REVIEWS WALL ============= -->
 <section class="reviews-wall" id="reviews-wall">
-  <div class="wrap center">
+  <div class="wrap center reveal" data-rev="up">
     <div class="eyebrow dark" style="justify-content:center;">Customer Reviews</div>
     <h2 class="section-title">See What JointVance Can Do For You</h2>
   </div>
   <div class="wrap">
-    <div class="reviews-summary">
+    <div class="reviews-summary reveal" data-rev="up">
       <div class="reviews-summary-score">
         <div class="score-num">4.8</div>
         <div class="stars-row" id="summaryStars"></div>
@@ -574,28 +592,28 @@
 
 <!-- ================= FAQ ================= -->
 <section class="faq" id="faq">
-  <div class="wrap center">
+  <div class="wrap center reveal" data-rev="up">
     <div class="eyebrow dark" style="justify-content:center;">Good to Know</div>
     <h2 class="section-title">Frequently Asked Questions</h2>
   </div>
   <div class="faq-list" id="faqList">
-    <div class="faq-item">
+    <div class="faq-item reveal" data-rev="left">
       <button class="faq-q">What is JointVance? <span class="plus">+</span></button>
       <div class="faq-a"><p>JointVance is a daily dietary supplement combining turmeric and boswellia with a black pepper extract to support joint comfort, mobility and flexibility.</p></div>
     </div>
-    <div class="faq-item">
+    <div class="faq-item reveal" data-rev="right">
       <button class="faq-q">How should I take JointVance? <span class="plus">+</span></button>
       <div class="faq-a"><p>Take one capsule daily with a glass of water, or as directed by your healthcare provider.</p></div>
     </div>
-    <div class="faq-item">
+    <div class="faq-item reveal" data-rev="left">
       <button class="faq-q">How many capsules are in each bottle? <span class="plus">+</span></button>
       <div class="faq-a"><p>Each bottle contains 30 capsules — a full month's supply when used as directed.</p></div>
     </div>
-    <div class="faq-item">
+    <div class="faq-item reveal" data-rev="right">
       <button class="faq-q">Is my purchase protected? <span class="plus">+</span></button>
       <div class="faq-a"><p>Yes. Every order is covered by our 60-day money-back guarantee from the date of purchase, with a full refund if you're not satisfied.</p></div>
     </div>
-    <div class="faq-item">
+    <div class="faq-item reveal" data-rev="left">
       <button class="faq-q">Is this a subscription? <span class="plus">+</span></button>
       <div class="faq-a"><p>No, every plan above is a one-time purchase. There is no automatic recurring charge.</p></div>
     </div>
@@ -648,10 +666,11 @@
     {n:'Chris Palmer', t:'Great addition to my routine — feels like a clean, straightforward formula.', time:'3 weeks ago'},
   ];
   const commentsGrid = document.getElementById('commentsGrid');
-  comments.forEach(c=>{
+  comments.forEach((c,i)=>{
     const initials = c.n.split(' ').map(w=>w[0]).slice(0,2).join('');
     const card = document.createElement('div');
-    card.className = 'comment-card';
+    card.className = 'comment-card reveal';
+    card.setAttribute('data-rev', i % 2 ? 'right' : 'left');
     card.innerHTML = `
       <div class="comment-top">
         <div class="avatar">${initials}</div>
@@ -676,7 +695,8 @@
 
   videos.forEach((v,i)=>{
     const card = document.createElement('div');
-    card.className = 'video-card';
+    card.className = 'video-card reveal';
+    card.setAttribute('data-rev', i % 2 ? 'right' : 'left');
     card.innerHTML = `
       <div class="video-frame" data-idx="${i}">
         <video muted loop autoplay playsinline preload="metadata" src="${v.src}"></video>
@@ -753,10 +773,11 @@
     {n:'Karen L.', rating:4, title:'Happy with the routine', text:'Easy to remember to take, and I do feel noticeably more comfortable moving around by the afternoon.', date:'09/12/2026'},
   ];
   const reviewsList = document.getElementById('reviewsList');
-  reviews.forEach(r=>{
+  reviews.forEach((r,i)=>{
     const initials = r.n.split(' ').map(w=>w[0]).slice(0,2).join('');
     const row = document.createElement('div');
-    row.className = 'review-row';
+    row.className = 'review-row reveal';
+    row.setAttribute('data-rev', i % 2 ? 'right' : 'left');
     row.innerHTML = `
       <div class="avatar">${initials}</div>
       <div class="review-body-col">
@@ -774,6 +795,25 @@
     `;
     reviewsList.appendChild(row);
   });
+
+  // ---------- Scroll reveal (slide in from the side) ----------
+  (function(){
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const all = document.querySelectorAll('.reveal');
+    if(prefersReduced || !('IntersectionObserver' in window)){
+      all.forEach(el=>el.classList.add('in'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    all.forEach(el=>observer.observe(el));
+  })();
 </script>
 
 </body></html>
