@@ -346,9 +346,6 @@
   .plan.featured.reveal{transform:translateX(44px);}
   .plan.featured.reveal[data-rev="left"]{transform:translateX(-44px);}
   .plan.featured.reveal.in{transform:translateY(-14px);}
-  @media (prefers-reduced-motion: reduce){
-    .reveal,.plan.featured.reveal{opacity:1!important;transform:none!important;transition:none!important;}
-  }
 
   /* ---------- RESPONSIVE ---------- */
   @media (max-width:980px){
@@ -801,12 +798,7 @@
 
   // ---------- Scroll reveal (slide in from the side) ----------
   (function(){
-    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const all = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-    if(prefersReduced){
-      all.forEach(function(el){ el.classList.add('in'); });
-      return;
-    }
     function reveal(){
       const vh = window.innerHeight || document.documentElement.clientHeight;
       // make sure the last items reveal even when the page can't scroll any further
